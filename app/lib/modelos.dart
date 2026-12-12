@@ -4,16 +4,39 @@ typedef Doc = DocumentSnapshot<Map<String, dynamic>>;
 
 const categorias = [
   'Bíblias',
-  'Teologia',
   'Devocionais',
-  'Biografias cristãs',
-  'Família e casamento',
-  'Infantil',
-  'Juvenil',
+  'Vida cristã',
+  'Oração e Espírito Santo',
+  'Teologia e doutrina',
   'Estudos bíblicos',
-  'Ficção cristã',
+  'Cursos teológicos',
+  'Evangelismo e missões',
+  'Liderança e ministério',
+  'Família e relacionamentos',
+  'Biografias e testemunhos',
+  'Apologética e seitas',
+  'Ficção',
+  'Juvenil e quadrinhos',
+  'Infantil',
+  'Culinária e saúde',
   'Outros',
 ];
+
+/// Nomes antigos de categoria (versão 1 do app) e o nome atual.
+const _categoriasAntigas = {
+  'Teologia': 'Teologia e doutrina',
+  'Biografias cristãs': 'Biografias e testemunhos',
+  'Família e casamento': 'Família e relacionamentos',
+  'Juvenil': 'Juvenil e quadrinhos',
+  'Ficção cristã': 'Ficção',
+};
+
+/// Converte uma categoria gravada no banco para o nome atual.
+String categoriaAtual(dynamic valor) {
+  final c = valor?.toString().trim() ?? '';
+  if (c.isEmpty) return 'Outros';
+  return _categoriasAntigas[c] ?? c;
+}
 
 /// Origem de cada exemplar.
 const origens = {
@@ -71,7 +94,7 @@ class Livro {
       autor: _s(m['autor']),
       editora: _s(m['editora']),
       isbn: _s(m['isbn']),
-      categoria: m['categoria'] == null ? 'Outros' : _s(m['categoria']),
+      categoria: categoriaAtual(m['categoria']),
       estante: _s(m['estante']),
       sinopse: _s(m['sinopse']),
       capaUrl: _s(m['capaUrl']),
