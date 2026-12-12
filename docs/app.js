@@ -1,8 +1,16 @@
 import { CONFIG } from './config.js';
 
 const FIREBASE_VERSAO = '10.12.2';
-const CATEGORIAS = ['Bíblias', 'Teologia', 'Devocionais', 'Biografias cristãs', 'Família e casamento',
-  'Infantil', 'Juvenil', 'Estudos bíblicos', 'Ficção cristã', 'Outros'];
+const CATEGORIAS = ['Bíblias', 'Devocionais', 'Vida cristã', 'Oração e Espírito Santo', 'Teologia e doutrina',
+  'Estudos bíblicos', 'Cursos teológicos', 'Evangelismo e missões', 'Liderança e ministério',
+  'Família e relacionamentos', 'Biografias e testemunhos', 'Apologética e seitas', 'Ficção',
+  'Juvenil e quadrinhos', 'Infantil', 'Culinária e saúde', 'Outros'];
+// Nomes antigos (versão 1) -> nome atual
+const CATEGORIAS_ANTIGAS = {
+  'Teologia': 'Teologia e doutrina', 'Biografias cristãs': 'Biografias e testemunhos',
+  'Família e casamento': 'Família e relacionamentos', 'Juvenil': 'Juvenil e quadrinhos', 'Ficção cristã': 'Ficção',
+};
+const categoriaAtual = (c) => CATEGORIAS_ANTIGAS[c] || c || 'Outros';
 const CORES = ['#8D4B2F', '#3F6B5B', '#4A5A8C', '#7A5C2E', '#6B3F6B', '#2F6F7A'];
 const CHAVE_CACHE = 'catalogo-livros-v1';
 
@@ -131,6 +139,7 @@ function abrirDetalhe(id) {
 
 function aplicarDados(livros, demonstracao) {
   estado.livros = livros
+    .map((l) => ({ ...l, categoria: categoriaAtual(l.categoria) }))
     .filter((l) => (l.total || 0) > 0)
     .sort((a, b) => normalizar(a.titulo).localeCompare(normalizar(b.titulo)));
   const disp = estado.livros.filter((l) => l.disponiveis > 0).length;
